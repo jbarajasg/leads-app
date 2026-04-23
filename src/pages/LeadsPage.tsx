@@ -2,15 +2,29 @@ import { useState } from "react";
 import { useLeadsStore } from "../store/leadStore";
 import LeadsTable from "../components/leads/LeadsTables";
 import { filterLeads } from "../utils/filters";
+import Modal from "../components/ui/Modal";
+import LeadForm from "../components/leads/LeadForm";
+import type { Lead } from "../types/lead";
+import type { LeadFormValues } from "../utils/leadSchema";
 
 export default function LeadsPage() {
-  const { leads, deleteLead } = useLeadsStore();
+  const { leads, deleteLead, addLead, updateLead } = useLeadsStore();
 
+  // filtros
   const [search, setSearch] = useState("");
   const [fuente, setFuente] = useState("all");
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
 
+  // modal / edición
+  const [open, setOpen] = useState(false);
+  const [editingLead, setEditingLead] = useState<Lead | null>(null);
+
+  // paginación simple (SIN control avanzado aún)
+  const [page, setPage] = useState(1);
+  const pageSize = 5;
+
+  // 🔹 filtrar + ordenar
   const filteredLeads = filterLeads(leads, {
     search,
     fuente,
@@ -18,18 +32,41 @@ export default function LeadsPage() {
     endDate,
   });
 
-  // paginación simple
-  const [page, setPage] = useState(1);
-  const pageSize = 5;
-
-  const paginated = filteredLeads.slice(
+  // 🔹 paginación básica
+  const paginatedLeads = filteredLeads.slice(
     (page - 1) * pageSize,
     page * pageSize
   );
 
+  // 🔹 submit form
+  const handleSubmit = (data: LeadFormValues) => {
+    if (editingLead) {
+      updateLead({ ...editingLead, ...data });
+    } else {
+      addLead({
+        ...data,
+        id: crypto.randomUUID(),
+        fecha_creacion: new Date().toISOString(),
+      });
+    }
+
+    setOpen(false);
+    setEditingLead(null);
+  };
+
   return (
     <div className="p-6">
-      <h1 className="text-2xl font-bold mb-4">Leads</h1>
+      {/* HEADER */}
+      <div className="flex justify-between mb-4">
+        <h1 className="text-2xl font-bold">Leads</h1>
+
+        <button
+          onClick={() => setOpen(true)}
+          className="bg-blue-500 text-white px-4 py-2 rounded"
+        >
+          + Nuevo Lead
+        </button>
+      </div>
 
       {/* FILTROS */}
       <div className="bg-white p-4 rounded-xl shadow mb-4 flex flex-wrap gap-2">
@@ -70,11 +107,26 @@ export default function LeadsPage() {
 
       {/* TABLA */}
       <div className="bg-white p-4 rounded-xl shadow">
-        <LeadsTable leads={paginated} onDelete={deleteLead} />
+        {filteredLeads.length === 0 ? (
+          <p className="text-center py-4">No hay resultados</p>
+        ) : (
+          <LeadsTable
+            leads={paginatedLeads}
+            onDelete={(id) => {
+              if (confirm("¿Seguro que deseas eliminar este lead?")) {
+                deleteLead(id);
+              }
+            }}
+            onEdit={(lead) => {
+              setEditingLead(lead);
+              setOpen(true);
+            }}
+          />
+        )}
       </div>
 
-      {/* PAGINACIÓN */}
-      <div className="mt-4 flex gap-2">
+      {/* PAGINACIÓN BÁSICA */}
+      <div className="mt-4 flex gap-2 items-center">
         <button
           onClick={() => setPage((p) => p - 1)}
           disabled={page === 1}
@@ -93,6 +145,24 @@ export default function LeadsPage() {
           Siguiente
         </button>
       </div>
+
+      {/* MODAL */}
+      <Modal
+        open={open}
+        onClose={() => {
+          setOpen(false);
+          setEditingLead(null);
+        }}
+      >
+        <h2 className="text-xl mb-4">
+          {editingLead ? "Editar Lead" : "Nuevo Lead"}
+        </h2>
+
+        <LeadForm
+          onSubmit={handleSubmit}
+          defaultValues={editingLead || {}}
+        />
+      </Modal>
     </div>
   );
 }
