@@ -1,0 +1,20 @@
+[
+  {
+    "id": "1",
+    "nombre": "Juan Perez",
+    "email": "juan@test.com",
+    "telefono": "3001234567",
+    "fuente": "instagram",
+    "producto_interes": "Curso de marketing",
+    "presupuesto": 200,
+    "fecha_creacion": "2026-04-20"
+  },
+  {
+    "id": "2",
+    "nombre": "Maria Lopez",
+    "email": "maria@test.com",
+    "fuente": "facebook",
+    "presupuesto": 150,
+    "fecha_creacion": "2026-04-18"
+  }
+]
