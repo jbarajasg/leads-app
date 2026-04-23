@@ -11,10 +11,112 @@
   },
   {
     "id": "2",
-    "nombre": "Maria Lopez",
+    "nombre": "Maria Gomez",
     "email": "maria@test.com",
+    "telefono": "3019876543",
     "fuente": "facebook",
-    "presupuesto": 150,
+    "producto_interes": "Mentoría de negocios",
+    "presupuesto": 500,
     "fecha_creacion": "2026-04-18"
+  },
+  {
+    "id": "3",
+    "nombre": "Carlos Ramirez",
+    "email": "carlos@test.com",
+    "telefono": "3024567890",
+    "fuente": "landing_page",
+    "producto_interes": "Curso de ventas",
+    "presupuesto": 150,
+    "fecha_creacion": "2026-04-15"
+  },
+  {
+    "id": "4",
+    "nombre": "Ana Torres",
+    "email": "ana@test.com",
+    "telefono": "3005551234",
+    "fuente": "referido",
+    "producto_interes": "Coaching personal",
+    "presupuesto": 300,
+    "fecha_creacion": "2026-04-10"
+  },
+  {
+    "id": "5",
+    "nombre": "Luis Martinez",
+    "email": "luis@test.com",
+    "telefono": "3112223344",
+    "fuente": "otro",
+    "producto_interes": "Curso de inversión",
+    "presupuesto": 400,
+    "fecha_creacion": "2026-04-05"
+  },
+  {
+    "id": "6",
+    "nombre": "Sofia Herrera",
+    "email": "sofia@test.com",
+    "telefono": "3201239876",
+    "fuente": "instagram",
+    "producto_interes": "Curso de branding",
+    "presupuesto": 250,
+    "fecha_creacion": "2026-04-22"
+  },
+  {
+    "id": "7",
+    "nombre": "Diego Castro",
+    "email": "diego@test.com",
+    "telefono": "3159871234",
+    "fuente": "facebook",
+    "producto_interes": "Mentoría de startups",
+    "presupuesto": 600,
+    "fecha_creacion": "2026-04-19"
+  },
+  {
+    "id": "8",
+    "nombre": "Laura Vargas",
+    "email": "laura@test.com",
+    "telefono": "3184561237",
+    "fuente": "landing_page",
+    "producto_interes": "Curso de copywriting",
+    "presupuesto": 180,
+    "fecha_creacion": "2026-04-12"
+  },
+  {
+    "id": "9",
+    "nombre": "Andres Mejia",
+    "email": "andres@test.com",
+    "telefono": "3007778899",
+    "fuente": "referido",
+    "producto_interes": "Coaching financiero",
+    "presupuesto": 350,
+    "fecha_creacion": "2026-04-08"
+  },
+  {
+    "id": "10",
+    "nombre": "Valentina Rojas",
+    "email": "valentina@test.com",
+    "telefono": "3216549870",
+    "fuente": "instagram",
+    "producto_interes": "Curso de redes sociales",
+    "presupuesto": 220,
+    "fecha_creacion": "2026-04-21"
+  },
+  {
+    "id": "11",
+    "nombre": "Sebastian Diaz",
+    "email": "sebastian@test.com",
+    "telefono": "3170001122",
+    "fuente": "facebook",
+    "producto_interes": "Curso de ventas avanzadas",
+    "presupuesto": 450,
+    "fecha_creacion": "2026-04-17"
+  },
+  {
+    "id": "12",
+    "nombre": "Camila Lopez",
+    "email": "camila@test.com",
+    "telefono": "3109998877",
+    "fuente": "otro",
+    "producto_interes": "Mentoría de marca personal",
+    "presupuesto": 320,
+    "fecha_creacion": "2026-04-14"
   }
 ]

@@ -8,7 +8,7 @@ type Props = {
   defaultValues?: Partial<Lead>;
 };
 
-export default function LeadForm({ onSubmit, defaultValues }: Props) {
+const LeadForm = ({ onSubmit, defaultValues }: Props) => {
   const {
     register,
     handleSubmit,
@@ -20,7 +20,6 @@ export default function LeadForm({ onSubmit, defaultValues }: Props) {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-3">
-      {/* NOMBRE */}
       <div>
         <input
           placeholder="Nombre"
@@ -32,7 +31,6 @@ export default function LeadForm({ onSubmit, defaultValues }: Props) {
         )}
       </div>
 
-      {/* EMAIL */}
       <div>
         <input
           placeholder="Email"
@@ -44,19 +42,14 @@ export default function LeadForm({ onSubmit, defaultValues }: Props) {
         )}
       </div>
 
-      {/* TELÉFONO */}
       <input
         placeholder="Teléfono"
         {...register("telefono")}
         className="border p-2 w-full rounded"
       />
 
-      {/* FUENTE */}
       <div>
-        <select
-          {...register("fuente")}
-          className="border p-2 w-full rounded"
-        >
+        <select {...register("fuente")} className="border p-2 w-full rounded">
           <option value="">Selecciona fuente</option>
           <option value="instagram">Instagram</option>
           <option value="facebook">Facebook</option>
@@ -70,14 +63,12 @@ export default function LeadForm({ onSubmit, defaultValues }: Props) {
         )}
       </div>
 
-      {/* PRODUCTO */}
       <input
         placeholder="Producto de interés"
         {...register("producto_interes")}
         className="border p-2 w-full rounded"
       />
 
-      {/* PRESUPUESTO */}
       <div>
         <input
           type="number"
@@ -86,16 +77,15 @@ export default function LeadForm({ onSubmit, defaultValues }: Props) {
           className="border p-2 w-full rounded"
         />
         {errors.presupuesto && (
-          <p className="text-red-500 text-sm">
-            {errors.presupuesto.message}
-          </p>
+          <p className="text-red-500 text-sm">{errors.presupuesto.message}</p>
         )}
       </div>
 
-      {/* BOTÓN */}
       <button className="bg-blue-500 text-white px-4 py-2 rounded w-full">
         Guardar
       </button>
     </form>
   );
-}
+};
+
+export default LeadForm;

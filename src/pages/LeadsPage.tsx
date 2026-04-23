@@ -7,7 +7,7 @@ import LeadForm from "../components/leads/LeadForm";
 import type { Lead } from "../types/lead";
 import type { LeadFormValues } from "../utils/leadSchema";
 
-export default function LeadsPage() {
+const LeadsPage = () => {
   const { leads, deleteLead, addLead, updateLead } = useLeadsStore();
 
   // filtros
@@ -35,7 +35,7 @@ export default function LeadsPage() {
   // 🔹 paginación básica
   const paginatedLeads = filteredLeads.slice(
     (page - 1) * pageSize,
-    page * pageSize
+    page * pageSize,
   );
 
   // 🔹 submit form
@@ -55,8 +55,7 @@ export default function LeadsPage() {
   };
 
   return (
-    <div className="p-6">
-      {/* HEADER */}
+    <div className="p-2 md:p-6">
       <div className="flex justify-between mb-4">
         <h1 className="text-2xl font-bold">Leads</h1>
 
@@ -68,7 +67,6 @@ export default function LeadsPage() {
         </button>
       </div>
 
-      {/* FILTROS */}
       <div className="bg-white p-4 rounded-xl shadow mb-4 flex flex-wrap gap-2">
         <input
           placeholder="Buscar..."
@@ -105,7 +103,6 @@ export default function LeadsPage() {
         />
       </div>
 
-      {/* TABLA */}
       <div className="bg-white p-4 rounded-xl shadow">
         {filteredLeads.length === 0 ? (
           <p className="text-center py-4">No hay resultados</p>
@@ -125,28 +122,28 @@ export default function LeadsPage() {
         )}
       </div>
 
-      {/* PAGINACIÓN BÁSICA */}
-      <div className="mt-4 flex gap-2 items-center">
-        <button
-          onClick={() => setPage((p) => p - 1)}
-          disabled={page === 1}
-          className="px-3 py-1 bg-gray-200 rounded"
-        >
-          Anterior
-        </button>
+      {filteredLeads.length > pageSize && (
+        <div className="mt-4 flex gap-2 items-center">
+          <button
+            onClick={() => setPage((p) => p - 1)}
+            disabled={page === 1}
+            className="px-3 py-1 bg-gray-200 rounded disabled:opacity-50"
+          >
+            Anterior
+          </button>
 
-        <span>Página {page}</span>
+          <span>Página {page}</span>
 
-        <button
-          onClick={() => setPage((p) => p + 1)}
-          disabled={page * pageSize >= filteredLeads.length}
-          className="px-3 py-1 bg-gray-200 rounded"
-        >
-          Siguiente
-        </button>
-      </div>
+          <button
+            onClick={() => setPage((p) => p + 1)}
+            disabled={page * pageSize >= filteredLeads.length}
+            className="px-3 py-1 bg-gray-200 rounded disabled:opacity-50"
+          >
+            Siguiente
+          </button>
+        </div>
+      )}
 
-      {/* MODAL */}
       <Modal
         open={open}
         onClose={() => {
@@ -158,11 +155,10 @@ export default function LeadsPage() {
           {editingLead ? "Editar Lead" : "Nuevo Lead"}
         </h2>
 
-        <LeadForm
-          onSubmit={handleSubmit}
-          defaultValues={editingLead || {}}
-        />
+        <LeadForm onSubmit={handleSubmit} defaultValues={editingLead || {}} />
       </Modal>
     </div>
   );
-}
+};
+
+export default LeadsPage;

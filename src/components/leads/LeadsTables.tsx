@@ -3,46 +3,64 @@ import type { Lead } from "../../types/lead";
 type Props = {
   leads: Lead[];
   onDelete: (id: string) => void;
+  onEdit: (lead: Lead) => void;
 };
 
-export default function LeadsTable({ leads, onDelete }: Props) {
-  if (leads.length === 0) {
-    return <p className="text-center py-4">No hay resultados</p>;
-  }
-
+const LeadsTable = ({ leads, onDelete, onEdit }: Props) => {
   return (
-    <table className="w-full border rounded-lg overflow-hidden">
-      <thead className="bg-gray-200 text-left">
-        <tr>
-          <th className="p-2">Nombre</th>
-          <th className="p-2">Email</th>
-          <th className="p-2">Fuente</th>
-          <th className="p-2">Presupuesto</th>
-          <th className="p-2">Fecha</th>
-          <th className="p-2">Acciones</th>
-        </tr>
-      </thead>
-      <tbody>
-        {leads.map((lead) => (
-          <tr key={lead.id} className="border-t">
-            <td className="p-2">{lead.nombre}</td>
-            <td className="p-2">{lead.email}</td>
-            <td className="p-2 capitalize">{lead.fuente}</td>
-            <td className="p-2">
-              {lead.presupuesto ? `$${lead.presupuesto}` : "-"}
-            </td>
-            <td className="p-2">{lead.fecha_creacion}</td>
-            <td className="p-2">
-              <button
-                onClick={() => onDelete(lead.id)}
-                className="text-red-500"
-              >
-                Eliminar
-              </button>
-            </td>
+    <div className="overflow-x-auto">
+      <table className="w-full min-w-[600px] text-sm">
+        <thead>
+          <tr className="text-gray-500 border-b">
+            <th className="p-3 text-left">Nombre</th>
+            <th className="p-3 text-left">Email</th>
+            <th className="p-3 text-left">Fuente</th>
+            <th className="p-3 text-left">Presupuesto</th>
+            <th className="p-3 text-left">Fecha</th>
+            <th className="p-3 text-left">Acciones</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+
+        <tbody>
+          {leads.map((lead) => (
+            <tr key={lead.id} className="border-b hover:bg-gray-50">
+              <td className="p-3 font-medium">{lead.nombre}</td>
+              <td className="p-3 text-gray-500">{lead.email}</td>
+
+              <td className="p-3">
+                <span className="px-2 py-1 text-xs bg-blue-100 text-blue-600 rounded-full">
+                  {lead.fuente}
+                </span>
+              </td>
+
+              <td className="p-3">
+                {lead.presupuesto ? `$${lead.presupuesto}` : "-"}
+              </td>
+
+              <td className="p-3 text-gray-500">
+                {new Date(lead.fecha_creacion).toLocaleDateString()}
+              </td>
+
+              <td className="p-3 space-x-2">
+                <button
+                  onClick={() => onEdit(lead)}
+                  className="text-blue-500 hover:underline"
+                >
+                  Editar
+                </button>
+                <button
+                  onClick={() => onDelete(lead.id)}
+                  className="text-red-500 hover:underline"
+                >
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
-}
+};
+
+export default LeadsTable;
