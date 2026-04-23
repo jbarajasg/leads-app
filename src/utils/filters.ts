@@ -1,8 +1,8 @@
 import type { Lead } from "../types/lead";
 
 type Filters = {
-  search: string;
-  fuente: string;
+  search?: string;
+  fuente?: string;
   startDate?: string;
   endDate?: string;
 };
@@ -11,9 +11,11 @@ export const filterLeads = (leads: Lead[], filters: Filters) => {
   return leads
     .filter((lead) => {
       // búsqueda
+      const search = filters.search?.toLowerCase() || "";
+
       const searchMatch =
-        lead.nombre.toLowerCase().includes(filters.search.toLowerCase()) ||
-        lead.email.toLowerCase().includes(filters.search.toLowerCase());
+        lead.nombre.toLowerCase().includes(search) ||
+        lead.email.toLowerCase().includes(search);
 
       // fuente
       const fuenteMatch =
