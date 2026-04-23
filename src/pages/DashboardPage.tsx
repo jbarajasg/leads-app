@@ -1,5 +1,6 @@
 import { useLeadsStore } from "../store/leadStore";
 import { getStats } from "../utils/stats";
+import AISummary from "../components/ai/AISummary";
 
 export default function DashboardPage() {
   const { leads } = useLeadsStore();
@@ -7,6 +8,7 @@ export default function DashboardPage() {
   const stats = getStats(leads);
 
   return (
+    <>
     <div className="p-6 space-y-6">
       <h1 className="text-2xl font-bold">Dashboard</h1>
 
@@ -34,6 +36,8 @@ export default function DashboardPage() {
         </ul>
       </div>
     </div>
+    <AISummary leads={leads} />
+    </>
   );
 }
 
